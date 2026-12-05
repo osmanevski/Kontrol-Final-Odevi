@@ -1,4 +1,79 @@
-# Kontrol Sistemleri final ödevi: başlangıç (4 Ara 2026, İkarus)
+# Kontrol Sistemleri final ödevi (İkarus notu)
+
+## 0. İkinci tur (5 Ara 2026): temas reaksiyonlu robot kol
+
+**Konu hocaya bildirildi:** "tek eklemli temas reaksiyonlu robot kol". Grup: Osman Çekilmez (233302006), Afşın Göktürk Babaoğlu (233302008), Adil Atik (233302072). Davranış (Osman'ın seçimi): **temas algılanınca sert konum kontrolünden uysal empedans moduna geç.** Birinci turun modeli ve PID'si serbest hareket modu olarak aynen kaldı (`kod/model.py` değişmedi).
+
+### Ne eklendi
+
+| Parça | Dosya | Kısaca |
+|---|---|---|
+| Duvar modeli | `kod/temas.py` → `Duvar` | θ > θ_w iken τ_e = max(0, k_e(θ−θ_w) + b_e θ̇); açılıp kapatılabilir, istenen anda kaldırılabilir |
+| Örneklemeli benzetim | `kod/temas.py` → `benzet_temas` | Denetleyici Ts = 1 ms, komut bir sonraki örnekte uygulanır (1 örnek gecikme); fizik RK4, dt = 0.1 ms |
+| Sensörsüz algılama | `kod/temas.py` | Momentum gözlemcisi (akım + hızdan), r̂ = K_O/(s+K_O)·τ_e; \|r̂\| > eşik en az t_min → temas |
+| Empedans modu | `kod/temas.py` | τ = sat(K_d(θ_eq−θ) − B_d θ̇), θ_eq = θ_c + Δ, Va = Rτ/(NK); pürüzsüz giriş (sönen ofset) ve dönüş (integral yeniden kurulur); duvar kalkınca konum moduna dönüş |
+| Analiz | `kod/analiz_temas.py` | Ana senaryo, yanlış alarm testi, eşik/t_min taraması, TF, Routh, kök-yer, ayrık kesin model, parametre aileleri, çapraz kontroller → `cikti/07…13`, `cikti/sonuclar_temas.json` |
+| Blok şeması | `kod/blok_semasi.py` | `cikti/14_blok_semasi.png` (gözlemci ve anahtarlama dahil) |
+| Arayüz | `kod/arayuz.py` (+ `kod/arayuz_test.py`) | 18 sürgü, 6 kutucuk, 4 grafik, kararlılık paneli; "Önerilen değerlere dön" duruyor |
+| MATLAB | `kod/analiz_matlab.m` | 2. bölüm: temas modunun tf/Routh/rlocus/step/ayrık modeli. **Test edilmedi** |
+| Rapor | `kod/rapor_uret.py` → `rapor/Kontrol-Final-Raporu.docx` | Dolu taslak, 13 şekil, 13 tablo; sayılar JSON'dan. Literatür bölümü yalnız yer tutucu. Eski `...-ISKELET.docx` artık gerekmez |
+| Kaynakça | `kaynakca/Kaynakca-Adaylari.md/.json` | +23 aday (no. 35–57), Crossref'te iki kez doğrulandı, **hiçbiri okunmadı**, özet yazılmadı |
+
+### Ana sayılar (hepsi `cikti/sonuclar_temas.json`'dan)
+
+Varsayılanlar: 45° komut, duvar 30°, k_e = 300 N·m/rad (uçta 7.5 kN/m), b_e = 0.5; K_O = 150 rad/s, eşik 0.8 N·m, t_min 4 ms; K_d = 5, B_d = 1, τ_lim = 1 N·m, Δ = 5°; gürültü σ_i = 0.02 A, σ_ω = 0.02 rad/s; gözlemcinin Ĵ'si %10 fazla.
+
+| | Empedans modu | Yalnız PID |
+|---|---|---|
+| Algılama gecikmesi | **5.0 ms** | — |
+| Tepe temas momenti | 8.51 N·m | 8.60 N·m |
+| Kalıcı temas momenti | **0.54 N·m** | **4.11 N·m** (12 V'ta duran motorun en büyük momenti) |
+| 1 N·m üstünde kalma | 18 ms | 899 ms |
+
+- **Tepe neden düşmüyor:** kol duvara 5.91 rad/s ile çarpıyor; yalnız kinetik enerjiden beklenen tepe 9.92 N·m. Algılama anında tepenin 8.10 N·m'si zaten oluşmuş. Tepeyi denetleyici değil çarpma hızı belirliyor; raporda dürüstçe yazıldı.
+- **Yanlış alarm:** duvar yokken 3 manevra (45°, 90°, 0→90→−60→30) × Ĵ hatası −%10/0/+%10/+%20 × 5 gürültü tohumu: **0 alarm**. En büyük r̂ 0.71 N·m (eşik 0.8): pay küçük; +%20'den büyük model hatası denenmedi.
+- **Kararlılık (temasta):** gecikme yokken ikinci dereceden model her pozitif parametrede kararlı; kararsızlığı örnekleme + hesap gecikmesi getiriyor. Padé (T = 1.5 ms) ile Routh, ayrık kesin model (ZOH + 1 örnek) ile özdeğer:
+  - B_d sınırı: Routh 13.52, ayrık **9.68 N·m·s/rad** (bağlayıcı olan bu)
+  - K_d sınırı (B_d = 1, k_e = 300): Routh 1317, ayrık 1286 N·m/rad (pratikte 12 V çok daha önce sınırlar)
+  - k_e sınırı (B_d = 3): Routh 2.75e+04, ayrık 1.17e+04 N·m/rad; B_d ≤ b_t (≈0.98) iken bu modelde k_e sınırı yok
+- **Pürüzsüz dönüş:** duvar 0.6 s'de kalkınca 7 ms'de konum moduna dönüyor; gerilim sıçraması ≈ 0 V. Donmuş integralle 10.2 V sıçrama ve 46.65° aşım.
+
+### Nasıl doğrulandı
+- **RK4 ↔ python-control:** temas modunda 2° basamakta benzetim ile ayrık kesin model farkı 1.7e-06 N·m; kalıcı değer K_d·k_e/(K_d+k_e)·δ_eq ile aynı. Gözlemci, K_O/(s+K_O) yanıtından en çok %2.1 ayrılıyor (Euler + örnekleme).
+- **Routh ↔ kök-yer ↔ ayrık özdeğer:** K_d geçişi kök-yerden 1317.4, Routh'tan 1317.2.
+- **Doğrusal olmayan benzetim:** B_d ayrık sınırın %10 altında salınım sönüyor, %10 üstünde 12 V'ta limit çevrime dönüşüyor.
+- **Kalıcı temas momenti:** elle formül 0.541 N·m, benzetim 0.538 N·m.
+- **Arayüz:** `kod/arayuz_test.py` pencere açmadan (Agg), python-control ve scipy engelliyken sürdü; dört ekran görüntüsü `cikti/15…18`. **Gerçek pencerede fareyle denenmedi** (Mini'nin ekranı TV).
+
+### Test edilmeyenler
+- MATLAB betiği (bu Mac'te MATLAB yok). Beklenen değerler yorum satırlarında.
+- Arayüzün gerçek pencerede kullanımı.
+- Word dosyası yalnız python-docx ile üretildi ve metni geri okunarak kontrol edildi; Word'de açılıp sayfa düzenine bakılmadı.
+
+### Çalıştırma (ikinci tur)
+```bash
+cd "$HOME/Desktop/EEE/4. Sınıf/Kontrol Sistemleri/Final-Odevi"
+.venv/bin/python kod/analiz.py          # birinci tur (değişmedi)
+.venv/bin/python kod/analiz_temas.py    # ikinci tur: cikti/07…13 + sonuclar_temas.json (~5 s)
+.venv/bin/python kod/blok_semasi.py     # cikti/14
+.venv/bin/python kod/arayuz_test.py     # arayüzü pencere açmadan sınar, cikti/15…18
+.venv/bin/python kod/rapor_uret.py      # rapor/Kontrol-Final-Raporu.docx (önceki dördünden sonra)
+.venv/bin/python kod/arayuz.py          # arayüz (pencere açar; numpy + matplotlib yeter)
+```
+requirements.txt değişmedi.
+
+### Açık kararlar (grubun)
+1. **Duvar sertliği varsayımı:** k_e = 300 N·m/rad (uçta 7.5 kN/m), b_e = 0.5. Ölçülmüş bir değer değil. "Sert duvar" mı, "insan kolu/yumuşak engel" mi anlatılacak? Sonuçlar k_e'ye bağlı (raporda 100–3000 ailesi var).
+2. **Gürültü ve model hatası:** σ_i = 0.02 A, σ_ω = 0.02 rad/s, Ĵ %10 fazla: bizim seçimimiz. Eşik 0.8 N·m bu seçime göre ayarlı.
+3. **Empedans denge noktası:** θ_eq = θ_c + Δ (Δ = 5°) seçildi ki temas sürdükçe kol hafifçe dayansın ve duvar kalkınca dönüş algılanabilsin. Alternatif: θ_eq = hedef açı (klasik Hogan). Hangisi anlatılacak?
+4. **Çarpma tepesi:** empedans modu tepeyi düşürmüyor (çarpma hızı belirliyor). Raporda böyle yazıldı. İstenirse sonraki adım: duvara yaklaşırken hız sınırı.
+5. **MATLAB mı Python mu teslim:** hâlâ açık (aşağıda 5. bölüm, 2. madde). MATLAB'e geçilirse arayüz yeniden yazılmalı ve Air'de test edilmeli.
+6. **Literatür:** 57 aday var (34 + 23), hiçbiri okunmadı. En az 20'si indirilip okunacak, özetleri okuyan yazacak. Yeni konu için öncelik önerisi: no. 35, 36, 37, 41/42, 45, 47, 55 (açık erişim). İş bölümü?
+7. **Rapor metni:** taslak İkarus'un; grup okuyup kendi cümleleriyle düzeltmeli. Kapaktaki eksikler (bölüm, ders kodu, hocanın tam adı, tarih) `[GRUP: …]` notlarında.
+
+---
+
+# Birinci tur (4 Ara 2026), aşağısı tarihçe
 
 Bu klasör ilk turun ürünüdür: şartlar, aday sistemler, önerilen adayda çalışan model, PID ve arayüz iskeleti, Word başlık iskeleti, doğrulanmış kaynak adayları. **Sistem seçimi senin ve grubunun kararı.** Burada yalnız öneri var.
 
