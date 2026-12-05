@@ -1,5 +1,7 @@
 # Kaynakça adayları — DC motorlu tek eklemli robot kol, PID, kök-yer, Routh-Hurwitz
 
+> **5 Ara 2026, ikinci tur:** konu "tek eklemli temas reaksiyonlu robot kol" olunca 23 aday daha eklendi (no. 35–57: çarpışma algılama, bozucu gözlemcisi, empedans kontrolü, güvenli temas). Dosyanın sonunda, ayrı bölümde. Toplam 57; **hiçbiri okunmadı.**
+
 **Tarih:** 4 Aralık 2026 · **Kayıt sayısı:** 34 (dergi 30, konferans 2, kitap 2)
 
 **Doğrulama yöntemi:** Her kaydın DOI'si Crossref REST API ile (`https://api.crossref.org/works/<DOI>`) sorgulandı; başlık, yazarlar, yıl, dergi/konferans, cilt/sayı/sayfa ve lisans bilgisi doğrudan dönen JSON'dan alındı, bellekten yazılmadı. Yazar alanı Crossref'te boş olan ve yayıncı sayfası okunamayan kayıtlar listeye alınmadı (bkz. Elenenler). Açık erişim yalnız Crossref `license` alanında Creative Commons/açık erişim lisansı varsa "evet" olarak işaretlendi; diğerleri "bilinmiyor".
@@ -331,3 +333,251 @@
 | Tomei, adaptif PD robot kontrolü (IEEE Trans. Robot. Autom., 1991) için denenen DOI | 10.1109/70.86083 | DOI başka bir makaleye çıktı (Borenstein & Koren, mobil robot haritalama); künye tutmadı, aday atıldı. |
 | Ziegler & Nichols 1993 yeniden basımı | 10.1115/1.2899060 | Doğrulandı ama ayrı kayıt olarak değil, 1942 özgün makalenin notunda verildi (aynı metin). |
 | W. Lin, Z. Chongquan, "Design of optimal fractional-order PID controllers using PSO for DC motor system," IEEE IAEAC 2015 | 10.1109/IAEAC.2015.7428542 | Crossref'te doğrulandı; DC motor grubu zaten dolu ve özet alanı yok, listeye alınmadı (yedek aday). |
+
+---
+
+# İkinci tur adayları (5 Aralık 2026): temas algılama, bozucu gözlemcisi, empedans kontrolü, güvenli temas
+
+**Kayıt sayısı:** 23 (no. 35–57) · **Durum: hiçbiri okunmadı.**
+
+**Doğrulama:** Her DOI Crossref REST API'den (`/works/<DOI>`) **iki ayrı çalıştırmayla** çekildi; başlık, yazarlar, yıl, yayın yeri, cilt/sayı/sayfa iki çalıştırmada birebir aynı çıktı. Künyeler bellekten değil dönen kayıttan üretildi. Bir DOI elendi: `10.1109/ROBOT.1988.12266` Lawrence 1988 sanılarak denendi, Crossref'te başka bir bildiri (B. Armstrong, sürtünme) çıktı; doğru DOI Crossref aramasıyla bulundu (`10.1109/ROBOT.1988.12222`) ve iki kez doğrulandı.
+
+> **Özet yok, bilerek.** Hocanın şartı: atıf yapılan her çalışma indirilip okunacak. Bu yüzden bu turda özet yazılmadı; "Neden aday" satırı **yalnız başlığa ve yayın yerine** bakılarak yazıldı, makalenin ne bulduğunu söylemez. Okuyan kişi "Durum"u "okundu (ad, tarih)" yapıp özeti kendisi yazmalı.
+
+| No | Yazar(lar), yıl | Başlık | Yayın yeri | Tür | Grup | Açık erişim | Durum |
+|---|---|---|---|---|---|---|---|
+| 35 | De Luca vd., 2006 | Collision Detection and Safe Reaction with the DLR-III Lightweight Manipulator Arm | 2006 IEEE/RSJ International Conference on Intelligent Robots and Systems | konferans | Çarpışma algılama (gözlemci, sensörsüz) | bilinmiyor | okunmadı |
+| 36 | Haddadin vd., 2017 | Robot Collisions: A Survey on Detection, Isolation, and Identification | IEEE Transactions on Robotics | dergi | Çarpışma algılama (gözlemci, sensörsüz) | bilinmiyor | okunmadı |
+| 37 | Hogan, 1985 | Impedance Control: An Approach to Manipulation: Part I—Theory | Journal of Dynamic Systems, Measurement, and Control | dergi | Empedans ve etkileşim kontrolü | bilinmiyor | okunmadı |
+| 38 | Hogan, 1985 | Impedance Control: An Approach to Manipulation: Part II—Implementation | Journal of Dynamic Systems, Measurement, and Control | dergi | Empedans ve etkileşim kontrolü | bilinmiyor | okunmadı |
+| 39 | Hogan, 1985 | Impedance Control: An Approach to Manipulation: Part III—Applications | Journal of Dynamic Systems, Measurement, and Control | dergi | Empedans ve etkileşim kontrolü | bilinmiyor | okunmadı |
+| 40 | Ohnishi vd., 1996 | Motion control for advanced mechatronics | IEEE/ASME Transactions on Mechatronics | dergi | Bozucu gözlemcisi (DOB) | bilinmiyor | okunmadı |
+| 41 | Sariyildiz ve Ohnishi, 2015 | Stability and Robustness of Disturbance-Observer-Based Motion Control Systems | IEEE Transactions on Industrial Electronics | dergi | Bozucu gözlemcisi (DOB) | bilinmiyor | okunmadı |
+| 42 | Chen vd., 2016 | Disturbance-Observer-Based Control and Related Methods—An Overview | IEEE Transactions on Industrial Electronics | dergi | Bozucu gözlemcisi (DOB) | evet | okunmadı |
+| 43 | Sariyildiz vd., 2020 | Disturbance Observer-Based Robust Control and Its Applications: 35th Anniversary Overview | IEEE Transactions on Industrial Electronics | dergi | Bozucu gözlemcisi (DOB) | bilinmiyor | okunmadı |
+| 44 | Colgate ve Hogan, 1988 | Robust control of dynamically interacting systems | International Journal of Control | dergi | Kararlılık: sert ortam, örnekleme, pasiflik | bilinmiyor | okunmadı |
+| 45 | Lawrence, 1988 | Impedance control stability properties in common implementations | Proceedings. 1988 IEEE International Conference on Robotics and Automation | konferans | Kararlılık: sert ortam, örnekleme, pasiflik | bilinmiyor | okunmadı |
+| 46 | Colgate ve Schenkel, 1997 | Passivity of a class of sampled-data systems: Application to haptic interfaces | Journal of Robotic Systems | dergi | Kararlılık: sert ortam, örnekleme, pasiflik | bilinmiyor | okunmadı |
+| 47 | Haddadin vd., 2009 | Requirements for Safe Robots: Measurements, Analysis and New Insights | The International Journal of Robotics Research | dergi | Güvenli insan–robot teması | bilinmiyor | okunmadı |
+| 48 | De Santis vd., 2008 | An atlas of physical human–robot interaction | Mechanism and Machine Theory | dergi | Güvenli insan–robot teması | bilinmiyor | okunmadı |
+| 49 | Chiaverini vd., 1999 | A survey of robot interaction control schemes with experimental comparison | IEEE/ASME Transactions on Mechatronics | dergi | Empedans ve etkileşim kontrolü | bilinmiyor | okunmadı |
+| 50 | Zinn vd., 2004 | Playing it safe | IEEE Robotics & Automation Magazine | dergi | Güvenli insan–robot teması | bilinmiyor | okunmadı |
+| 51 | Bicchi ve Tonietti, 2004 | Fast and "Soft-Arm" Tactics | IEEE Robotics & Automation Magazine | dergi | Güvenli insan–robot teması | bilinmiyor | okunmadı |
+| 52 | Albu-Schäffer vd., 2007 | A Unified Passivity-based Control Framework for Position, Torque and Impedance Control of Flexible Joint Robots | The International Journal of Robotics Research | dergi | Empedans ve etkileşim kontrolü | bilinmiyor | okunmadı |
+| 53 | Raibert ve Craig, 1981 | Hybrid Position/Force Control of Manipulators | Journal of Dynamic Systems, Measurement, and Control | dergi | Empedans ve etkileşim kontrolü | bilinmiyor | okunmadı |
+| 54 | Li vd., 2021 | A nonlinear momentum observer for sensorless robot collision detection under model uncertainties | Mechatronics | dergi | Çarpışma algılama (gözlemci, sensörsüz) | bilinmiyor | okunmadı |
+| 55 | Zhang vd., 2020 | Disturbance Recognition and Collision Detection of Manipulator Based on Momentum Observer | Sensors | dergi | Çarpışma algılama (gözlemci, sensörsüz) | evet | okunmadı |
+| 56 | Han vd., 2019 | Collision Detection and Coordinated Compliance Control for a Dual-Arm Robot Without Force/Torque Sensing Based on Momentum Observer | IEEE/ASME Transactions on Mechatronics | dergi | Çarpışma algılama (gözlemci, sensörsüz) | bilinmiyor | okunmadı |
+| 57 | Eom vd., 1998 | Disturbance observer based force control of robot manipulator without force sensor | Proceedings. 1998 IEEE International Conference on Robotics and Automation (Cat. No.98CH36146) | konferans | Bozucu gözlemcisi (DOB) | bilinmiyor | okunmadı |
+
+## Ayrıntılı liste (ikinci tur)
+
+### 35. Collision Detection and Safe Reaction with the DLR-III Lightweight Manipulator Arm
+
+- **Künye (IEEE):** [35] A. De Luca, A. Albu-Schaffer, S. Haddadin, and G. Hirzinger, "Collision Detection and Safe Reaction with the DLR-III Lightweight Manipulator Arm," in *2006 IEEE/RSJ International Conference on Intelligent Robots and Systems*, pp. 1623–1630, 2006.
+- **DOI:** https://doi.org/10.1109/iros.2006.282053
+- **Tür:** konferans · **Grup:** Çarpışma algılama (gözlemci, sensörsüz) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Momentum tabanlı algılama ve çarpışmaya tepki: bizim gözlemci + mod değiştirme fikrimizin doğrudan karşılığı olabilir.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 36. Robot Collisions: A Survey on Detection, Isolation, and Identification
+
+- **Künye (IEEE):** [36] S. Haddadin, A. De Luca, and A. Albu-Schaffer, "Robot Collisions: A Survey on Detection, Isolation, and Identification," *IEEE Transactions on Robotics*, vol. 33, no. 6, pp. 1292–1312, 2017.
+- **DOI:** https://doi.org/10.1109/tro.2017.2723903
+- **Tür:** dergi · **Grup:** Çarpışma algılama (gözlemci, sensörsüz) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Çarpışma algılama/yalıtma/tanılama derlemesi; giriş ve yöntem seçiminin gerekçesi için.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 37. Impedance Control: An Approach to Manipulation: Part I—Theory
+
+- **Künye (IEEE):** [37] N. Hogan, "Impedance Control: An Approach to Manipulation: Part I—Theory," *Journal of Dynamic Systems, Measurement, and Control*, vol. 107, no. 1, pp. 1–7, 1985.
+- **DOI:** https://doi.org/10.1115/1.3140702
+- **Tür:** dergi · **Grup:** Empedans ve etkileşim kontrolü · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Empedans kontrolünün kuramı (I. bölüm).
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 38. Impedance Control: An Approach to Manipulation: Part II—Implementation
+
+- **Künye (IEEE):** [38] N. Hogan, "Impedance Control: An Approach to Manipulation: Part II—Implementation," *Journal of Dynamic Systems, Measurement, and Control*, vol. 107, no. 1, pp. 8–16, 1985.
+- **DOI:** https://doi.org/10.1115/1.3140713
+- **Tür:** dergi · **Grup:** Empedans ve etkileşim kontrolü · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Empedans kontrolünün gerçeklenmesi (II. bölüm).
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 39. Impedance Control: An Approach to Manipulation: Part III—Applications
+
+- **Künye (IEEE):** [39] N. Hogan, "Impedance Control: An Approach to Manipulation: Part III—Applications," *Journal of Dynamic Systems, Measurement, and Control*, vol. 107, no. 1, pp. 17–24, 1985.
+- **DOI:** https://doi.org/10.1115/1.3140701
+- **Tür:** dergi · **Grup:** Empedans ve etkileşim kontrolü · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Empedans kontrolünün uygulamaları (III. bölüm).
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 40. Motion control for advanced mechatronics
+
+- **Künye (IEEE):** [40] K. Ohnishi, M. Shibata, and T. Murakami, "Motion control for advanced mechatronics," *IEEE/ASME Transactions on Mechatronics*, vol. 1, no. 1, pp. 56–67, 1996.
+- **DOI:** https://doi.org/10.1109/3516.491410
+- **Tür:** dergi · **Grup:** Bozucu gözlemcisi (DOB) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Mekatronikte hareket kontrolü; bozucu gözlemcisiyle ilgisi okunarak doğrulanmalı.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 41. Stability and Robustness of Disturbance-Observer-Based Motion Control Systems
+
+- **Künye (IEEE):** [41] E. Sariyildiz and K. Ohnishi, "Stability and Robustness of Disturbance-Observer-Based Motion Control Systems," *IEEE Transactions on Industrial Electronics*, vol. 62, no. 1, pp. 414–422, 2015.
+- **DOI:** https://doi.org/10.1109/tie.2014.2327009
+- **Tür:** dergi · **Grup:** Bozucu gözlemcisi (DOB) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** DOB'lu sistemlerde kararlılık ve gürbüzlük; gözlemci bant genişliği seçimi için.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 42. Disturbance-Observer-Based Control and Related Methods—An Overview
+
+- **Künye (IEEE):** [42] W. Chen, J. Yang, L. Guo, and S. Li, "Disturbance-Observer-Based Control and Related Methods—An Overview," *IEEE Transactions on Industrial Electronics*, vol. 63, no. 2, pp. 1083–1095, 2016.
+- **DOI:** https://doi.org/10.1109/tie.2015.2478397
+- **Tür:** dergi · **Grup:** Bozucu gözlemcisi (DOB) · **Açık erişim:** evet
+- **Neden aday (başlığa göre, okunmadı):** DOB tabanlı kontrol yöntemleri derlemesi. Crossref lisansı CC BY 3.0.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 43. Disturbance Observer-Based Robust Control and Its Applications: 35th Anniversary Overview
+
+- **Künye (IEEE):** [43] E. Sariyildiz, R. Oboe, and K. Ohnishi, "Disturbance Observer-Based Robust Control and Its Applications: 35th Anniversary Overview," *IEEE Transactions on Industrial Electronics*, vol. 67, no. 3, pp. 2042–2053, 2020.
+- **DOI:** https://doi.org/10.1109/tie.2019.2903752
+- **Tür:** dergi · **Grup:** Bozucu gözlemcisi (DOB) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** DOB tabanlı gürbüz kontrol ve uygulamaları derlemesi.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 44. Robust control of dynamically interacting systems
+
+- **Künye (IEEE):** [44] J. E. Colgate and N. Hogan, "Robust control of dynamically interacting systems," *International Journal of Control*, vol. 48, no. 1, pp. 65–88, 1988.
+- **DOI:** https://doi.org/10.1080/00207178808906161
+- **Tür:** dergi · **Grup:** Kararlılık: sert ortam, örnekleme, pasiflik · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Ortamla etkileşen sistemlerin kararlılığı; bizim k_e'ye göre kararlılık analizimizle ilgili.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+- **Not:** Çevrimiçi 2007, basılı 1988; basılı yıl kullanıldı.
+
+### 45. Impedance control stability properties in common implementations
+
+- **Künye (IEEE):** [45] D. A. Lawrence, "Impedance control stability properties in common implementations," in *Proceedings. 1988 IEEE International Conference on Robotics and Automation*, pp. 1185–1190, 1988.
+- **DOI:** https://doi.org/10.1109/robot.1988.12222
+- **Tür:** konferans · **Grup:** Kararlılık: sert ortam, örnekleme, pasiflik · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Empedans kontrolünün yaygın gerçeklemelerinde kararlılık; bizim gecikme kaynaklı sınırlarımızla karşılaştırmak için.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+- **Not:** Crossref'te yıl alanı yok; yıl bildiri kitabının adından alındı.
+
+### 46. Passivity of a class of sampled-data systems: Application to haptic interfaces
+
+- **Künye (IEEE):** [46] J. E. Colgate and G. G. Schenkel, "Passivity of a class of sampled-data systems: Application to haptic interfaces," *Journal of Robotic Systems*, vol. 14, no. 1, pp. 37–47, 1997.
+- **DOI:** https://doi.org/10.1002/(sici)1097-4563(199701)14:1<37::aid-rob4>3.0.co;2-v
+- **Tür:** dergi · **Grup:** Kararlılık: sert ortam, örnekleme, pasiflik · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Örneklemeli sistemlerde pasiflik; sanal yay/sönüm sınırının örnekleme periyoduna bağlılığı.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 47. Requirements for Safe Robots: Measurements, Analysis and New Insights
+
+- **Künye (IEEE):** [47] S. Haddadin, A. Albu-Schäffer, and G. Hirzinger, "Requirements for Safe Robots: Measurements, Analysis and New Insights," *The International Journal of Robotics Research*, vol. 28, no. 11-12, pp. 1507–1527, 2009.
+- **DOI:** https://doi.org/10.1177/0278364909343970
+- **Tür:** dergi · **Grup:** Güvenli insan–robot teması · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Güvenli robot gereksinimleri: çarpışma ölçümleri ve analiz.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 48. An atlas of physical human–robot interaction
+
+- **Künye (IEEE):** [48] A. De Santis, B. Siciliano, A. De Luca, and A. Bicchi, "An atlas of physical human–robot interaction," *Mechanism and Machine Theory*, vol. 43, no. 3, pp. 253–270, 2008.
+- **DOI:** https://doi.org/10.1016/j.mechmachtheory.2007.03.003
+- **Tür:** dergi · **Grup:** Güvenli insan–robot teması · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Fiziksel insan–robot etkileşimi derlemesi.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 49. A survey of robot interaction control schemes with experimental comparison
+
+- **Künye (IEEE):** [49] S. Chiaverini, B. Siciliano, and L. Villani, "A survey of robot interaction control schemes with experimental comparison," *IEEE/ASME Transactions on Mechatronics*, vol. 4, no. 3, pp. 273–285, 1999.
+- **DOI:** https://doi.org/10.1109/3516.789685
+- **Tür:** dergi · **Grup:** Empedans ve etkileşim kontrolü · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Etkileşim kontrolü şemalarının deneysel karşılaştırması.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 50. Playing it safe
+
+- **Künye (IEEE):** [50] M. Zinn, O. Khatib, B. Roth, and J. K. Salisbury, "Playing it safe," *IEEE Robotics & Automation Magazine*, vol. 11, no. 2, pp. 12–21, 2004.
+- **DOI:** https://doi.org/10.1109/mra.2004.1310938
+- **Tür:** dergi · **Grup:** Güvenli insan–robot teması · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** İnsanla çalışan robotlarda güvenlik tasarımı.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 51. Fast and "Soft-Arm" Tactics
+
+- **Künye (IEEE):** [51] A. Bicchi and G. Tonietti, "Fast and "Soft-Arm" Tactics," *IEEE Robotics & Automation Magazine*, vol. 11, no. 2, pp. 22–33, 2004.
+- **DOI:** https://doi.org/10.1109/mra.2004.1310939
+- **Tür:** dergi · **Grup:** Güvenli insan–robot teması · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Güvenli ve hızlı kol için değişken uysallık yaklaşımı.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 52. A Unified Passivity-based Control Framework for Position, Torque and Impedance Control of Flexible Joint Robots
+
+- **Künye (IEEE):** [52] A. Albu-Schäffer, C. Ott, and G. Hirzinger, "A Unified Passivity-based Control Framework for Position, Torque and Impedance Control of Flexible Joint Robots," *The International Journal of Robotics Research*, vol. 26, no. 1, pp. 23–39, 2007.
+- **DOI:** https://doi.org/10.1177/0278364907073776
+- **Tür:** dergi · **Grup:** Empedans ve etkileşim kontrolü · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Konum, moment ve empedans kontrolü için tek çerçeve (esnek eklemli robotlar).
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 53. Hybrid Position/Force Control of Manipulators
+
+- **Künye (IEEE):** [53] M. H. Raibert and J. J. Craig, "Hybrid Position/Force Control of Manipulators," *Journal of Dynamic Systems, Measurement, and Control*, vol. 103, no. 2, pp. 126–133, 1981.
+- **DOI:** https://doi.org/10.1115/1.3139652
+- **Tür:** dergi · **Grup:** Empedans ve etkileşim kontrolü · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Karma konum/kuvvet kontrolü; empedansa seçenek olan yaklaşım.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 54. A nonlinear momentum observer for sensorless robot collision detection under model uncertainties
+
+- **Künye (IEEE):** [54] Y. Li, Y. Li, M. Zhu, Z. Xu, and D. Mu, "A nonlinear momentum observer for sensorless robot collision detection under model uncertainties," *Mechatronics*, vol. 78, Art. no. 102603, 2021.
+- **DOI:** https://doi.org/10.1016/j.mechatronics.2021.102603
+- **Tür:** dergi · **Grup:** Çarpışma algılama (gözlemci, sensörsüz) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Model belirsizliği altında momentum gözlemcisi; bizim Ĵ hatası denemesiyle karşılaştırmak için.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 55. Disturbance Recognition and Collision Detection of Manipulator Based on Momentum Observer
+
+- **Künye (IEEE):** [55] X. Zhang, J. Zhao, M. Zhang, and X. Liu, "Disturbance Recognition and Collision Detection of Manipulator Based on Momentum Observer," *Sensors*, vol. 20, no. 15, Art. no. 4187, 2020.
+- **DOI:** https://doi.org/10.3390/s20154187
+- **Tür:** dergi · **Grup:** Çarpışma algılama (gözlemci, sensörsüz) · **Açık erişim:** evet
+- **Neden aday (başlığa göre, okunmadı):** Momentum gözlemcisiyle bozucu/çarpışma ayrımı; yanlış alarm konusuyla ilgili olabilir. Açık erişim.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 56. Collision Detection and Coordinated Compliance Control for a Dual-Arm Robot Without Force/Torque Sensing Based on Momentum Observer
+
+- **Künye (IEEE):** [56] L. Han, W. Xu, B. Li, and P. Kang, "Collision Detection and Coordinated Compliance Control for a Dual-Arm Robot Without Force/Torque Sensing Based on Momentum Observer," *IEEE/ASME Transactions on Mechatronics*, vol. 24, no. 5, pp. 2261–2272, 2019.
+- **DOI:** https://doi.org/10.1109/tmech.2019.2934141
+- **Tür:** dergi · **Grup:** Çarpışma algılama (gözlemci, sensörsüz) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Kuvvet sensörsüz çarpışma algılama ve uysal (compliant) kontrol birlikte.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+
+### 57. Disturbance observer based force control of robot manipulator without force sensor
+
+- **Künye (IEEE):** [57] K. S. Eom, I. H. Suh, W. K. Chung, and S.-R. Oh, "Disturbance observer based force control of robot manipulator without force sensor," in *Proceedings. 1998 IEEE International Conference on Robotics and Automation (Cat. No.98CH36146)*, vol. 4, pp. 3012–3017, 1998.
+- **DOI:** https://doi.org/10.1109/robot.1998.680888
+- **Tür:** konferans · **Grup:** Bozucu gözlemcisi (DOB) · **Açık erişim:** bilinmiyor
+- **Neden aday (başlığa göre, okunmadı):** Kuvvet sensörü olmadan bozucu gözlemcisiyle kuvvet kontrolü.
+- **Durum:** okunmadı
+- **Doğrulama:** crossref (5 Ara 2026, iki ayrı çalıştırma)
+- **Not:** Crossref'te yıl alanı yok; yıl bildiri kitabının adından alındı.
